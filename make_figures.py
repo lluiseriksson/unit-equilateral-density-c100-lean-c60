@@ -93,8 +93,8 @@ def make_fig1(cert21, out_prefix):
     idx14 = list(range(14))
     idx_roe = list(range(14, 18))
     idx_new = list(range(18, N))
-    ax.scatter(xy[idx14, 0], xy[idx14, 1], s=75, c="#1f4e79", edgecolors="white", linewidths=0.9, marker="o", zorder=4, label=r"$P_{14}$ core (Czifra et al.\ 2026, 6 triangles)")
-    ax.scatter(xy[idx_roe, 0], xy[idx_roe, 1], s=80, c="#1f8a4c", edgecolors="white", linewidths=0.9, marker="s", zorder=5, label=r"$+4$ vertices (R\"ohrig 2026, $+7$ triangles)")
+    ax.scatter(xy[idx14, 0], xy[idx14, 1], s=75, c="#1f4e79", edgecolors="white", linewidths=0.9, marker="o", zorder=4, label=r"$P_{14}$ core (Czifra et al. 2026, 6 triangles)")
+    ax.scatter(xy[idx_roe, 0], xy[idx_roe, 1], s=80, c="#1f8a4c", edgecolors="white", linewidths=0.9, marker="s", zorder=5, label=r"$+4$ vertices (Röhrig 2026, $+7$ triangles)")
     ax.scatter(xy[idx_new, 0], xy[idx_new, 1], s=105, c="#c62828", edgecolors="white", linewidths=0.9, marker="D", zorder=6, label=rf"$+{N-18}$ new vertices (this work, $+{len(tris)-13}$ triangles)")
 
     # Clean non-overlapping 0-based labels 0..N-1 (matching Appendix A.1 and Lean 4!)
@@ -201,13 +201,14 @@ def make_fig3(bound20, bound21, out_prefix):
     ax1.set_ylabel(r"Upper bound on $C_{100} = m_\Delta(\mathbb{R}^2)$")
     ax1.set_title("(a) Historical upper bounds on $C_{100}$")
     for b, v in zip(bars, vals):
-        ax1.text(b.get_x() + b.get_width()/2, v + 0.004, f"{v:.4f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold" if v < 0.554 else "normal")
+        lbl = f"{math.floor(v * 10000 + 0.5) / 10000:.4f}"
+        ax1.text(b.get_x() + b.get_width()/2, v + 0.004, lbl, ha="center", va="bottom", fontsize=6.9, fontweight="bold" if v < 0.554 else "normal")
     ax1.grid(True, axis="y", linestyle=":", alpha=0.4, zorder=0)
     ax1.legend(loc="upper right", fontsize=7.6)
 
     # Panel B: Zoomed frontier [0.5515, 0.5665] with clean non-colliding x-ticks
     z_labels = ["CDMVZ 14-pt\n(pure 9/16)", "P20 pure\n(empirical)", "Röhrig 18-pt\n(Fourier*)", "Ours P20\n(Lean+ZF)", "Ours P21\n(Lean+ZF)"]
-    z_vals = [0.5625, 0.5625, 0.554087, bound20, bound21]
+    z_vals = [0.5625, 0.562505, 0.554087, bound20, bound21]
     z_cols = ["#4c72b0", "#9db4d4", "#2ca02c", "#d95f02", "#c62828"]
     y = np.arange(len(z_vals))
     hbars = ax2.barh(y, z_vals, color=z_cols, height=0.56, edgecolor="#333333", linewidth=0.6, zorder=3)

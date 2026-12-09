@@ -4,11 +4,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \usepackage{enumitem}
 
@@ -116,15 +117,19 @@ $554087/10^6\,^*$ & $0.554087^*$ & $18$ & $13$ & \cite{RoeTriangle2026}, Fourier
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Structural Properties of $\Z[\omega,\eta]$ and the Non-Fourier Barrier]\label{thm:structural}
-\leavevmode
-\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-  \item Within the integer box $[-4,4]^4 \subset \Z[\omega,\eta]$, there are exactly $18$ unit vectors: the $12$ elementary hexagonal vectors $\pm 1, \pm\omega, \pm(1-\omega), \pm\eta, \pm\omega\eta, \pm(1-\omega)\eta$, together with $6$ rotated unit vectors $\pm(1+\omega-\eta-\omega\eta)$, $\pm(2-\omega-2\eta+\omega\eta)$, and $\pm(1-2\omega-\eta+2\omega\eta)$ (formally certified in Lean~4).
-  \item For the 20-point, 18-triangle probe $P_{20}$, the pure-combinatorial (zero-Fourier) congruence relaxation over all $10{,}318$ symmetry-cancellation variables up to subset size~$8$ converges to $0.562505 \to 9/16$, confirming that $9/16$ acts as a rigid non-Fourier barrier on this Moser-ring family and that radial Bochner--Fourier positivity is essential for breaking below $9/16$.
-\end{enumerate}
-\end{theorem}
+\begin{proposition}[{Unit Vectors of $\Z[\omega,\eta]$ in $[-4,4]^4$}]\label{prop:unit-vecs}
+Within the integer box $[-4,4]^4 \subset \Z[\omega,\eta]$, there are exactly $18$ unit vectors satisfying $|a+b\omega+c\eta+e\omega\eta|=1$: the $12$ elementary hexagonal vectors $\pm(1,0,0,0)$, $\pm(0,1,0,0)$, $\pm(1,-1,0,0)$, $\pm(0,0,1,0)$, $\pm(0,0,0,1)$, $\pm(0,0,1,-1)$, together with $6$ rotated unit vectors $\pm(1,1,-1,-1)$, $\pm(2,-1,-2,1)$, and $\pm(1,-2,-1,2)$.
+\end{proposition}
 
-\section{Algebraic Geometry in $\Z[\omega,\eta]$ and Probe Construction}
+\begin{proof}
+Direct evaluation of the exact $\Q(\sqrt{33})$ norm~\eqref{eq:q33-norm} across all $9^4 = 6{,}561$ integer quadruples in $[-4,4]^4$ shows that $(P,Q) = (144,0)$ holds on precisely these $18$ quadruples. The validity of all $18$ vectors is kernel-certified in Lean~4 as \texttt{C100.all18UnitVectors\_valid}.
+\end{proof}
+
+\begin{remark}[Empirical Non-Fourier $9/16$ Barrier on $P_{20}$]\label{rem:barrier}
+Running the pure-combinatorial (zero-Fourier, $w_r = 0$) relaxation of our adjoint SOS-DP solver on the 20-point, 18-triangle probe $P_{20}$ over all $10{,}318$ symmetry-cancellation variables up to subset size~$8$ yields a monotonically decreasing upper-bound sequence $0.568124 \to 0.563823 \to 0.562831 \to 0.562579 \to 0.562520 \to 0.562505$. While this primal run does not constitute a formal lower-bound proof on the pure-combinatorial LP value, it strongly indicates that $9/16 = 0.5625$ acts as a rigid non-Fourier barrier on this $\Z[\omega,\eta]$ family, whereas adding radial Bochner--Fourier positivity immediately drives the bound down to $0.553351$ on $P_{20}$ and $0.552757$ on $P_{21}$.
+\end{remark}
+
+\section{Algebraic Geometry in \texorpdfstring{$\Z[\omega,\eta]$}{Z[omega,eta]} and Probe Construction}
 
 Every point $z \in \Z[\omega,\eta]$ is represented by an integer quadruple $(a,b,c,e) \in \Z^4$ via $z = a + b\omega + c\eta + e\omega\eta$. Expanding $12z$ in the real and imaginary bases $\{1,\sqrt{33}\}$ and $\{\sqrt{3},\sqrt{11}\}$ gives
 \[
@@ -145,14 +150,14 @@ Because $\sqrt{33}$ is irrational, two points $u, v \in \Z[\omega,\eta]$ are at 
 \]
 where $d(x,y) = 144|x-y|^2 \in \Z[\sqrt{33}]$.
 
-\subsection{Construction of $P_{20}$ and $P_{21}$}
+\subsection{Construction of \texorpdfstring{$P_{20}$}{P20} and \texorpdfstring{$P_{21}$}{P21}}
 
-Starting from the 14-point core $P_{14}$ of~\cite{CDMVZ2026} (6 unit equilateral triangles, $9{,}664$ admissible subsets, $17$ pair distances) and its 18-point extension $P_{18}$ of~\cite{RoeTriangle2026} (13 triangles, $88{,}830$ admissible subsets, $20$ pair distances), we performed an exact search over all candidate vertices $q \in \Z[\omega,\eta]$ reachable by the complete set of $18$ unit vectors from Theorem~\ref{thm:structural}(i). Candidate extensions were ranked by: (1) number of newly closed unit equilateral triangles, (2) unit-distance degree into the existing probe, and (3) zero expansion of the 20-distance spectrum (preserving maximal Euclidean congruence multiplicity).
+Starting from the 14-point core $P_{14}$ of~\cite{CDMVZ2026} (6 unit equilateral triangles, $9{,}664$ admissible subsets, $17$ pair distances) and its 18-point extension $P_{18}$ of~\cite{RoeTriangle2026} (13 triangles, $88{,}830$ admissible subsets, $20$ pair distances), we performed an exact search over all candidate vertices $q \in \Z[\omega,\eta]$ reachable by the complete set of $18$ unit vectors from Proposition~\ref{prop:unit-vecs}. Candidate extensions were ranked by: (1) number of newly closed unit equilateral triangles, (2) unit-distance degree into the existing probe, and (3) zero expansion of the 20-distance spectrum (preserving maximal Euclidean congruence multiplicity).
 
 This search identified two remarkably tight, zero-new-distance extensions:
 \begin{align*}
-  P_{20} &:= P_{18} \cup \bigl\{(0,2,3,2),\,(1,2,3,2)\bigr\} && (20\text{ pts},\; 18\text{ tris},\; K_{\mathrm{adm}} = 249{,}004,\; \alpha/N = 15/20),\\
-  P_{21} &:= P_{18} \cup \bigl\{(0,5,3,-1),\,(1,2,3,2),\,(0,2,3,2)\bigr\} && (21\text{ pts},\; 20\text{ tris},\; K_{\mathrm{adm}} = 435{,}768,\; \alpha/N = 15/21).
+  P_{20} &:= P_{18} \cup \bigl\{(0,2,3,2),\,(1,2,3,2)\bigr\} && (18\text{ tris},\; K_{\mathrm{adm}} = 249{,}004,\; \alpha/N = 15/20),\\
+  P_{21} &:= P_{18} \cup \bigl\{(0,5,3,-1),\,(1,2,3,2),\,(0,2,3,2)\bigr\} && (20\text{ tris},\; K_{\mathrm{adm}} = 435{,}768,\; \alpha/N = 15/21).
 \end{align*}
 Remarkably, adding the 21st vertex $(0,5,3,-1)$ closes two additional triangles without increasing the maximum size of a triangle-free subset, which stays at $\alpha(P_{21}) = 15$ (dropping the independence ratio from $12/14 = 0.8571$ on $P_{14}$ and $14/18 = 0.7778$ on $P_{18}$ down to $15/21 = 0.7143$ on $P_{21}$), while maintaining the exact same $20$ distinct squared distances. Figure~\ref{fig:probe} illustrates the planar embedding of $P_{21}$ and its 20 shaded unit equilateral triangles; full integer coordinates and triangle lists appear in Appendix~\ref{app:data}.
 
@@ -166,7 +171,7 @@ Remarkably, adding the 21st vertex $(0,5,3,-1)$ closes two additional triangles 
 
 \subsection{Unconditional Quadratic Bochner--Fourier Inequality}
 
-By the standard periodic-tiling reduction of Czifra et al.~\cite[Lemma~4.2]{CDMVZ2026}, for any $\varepsilon > 0$ and any measurable triangle-avoiding set $E \subset \R^2$, discarding a boundary strip of width~$1$ from a large square $u + [0,L]^2$ of density at least $d^*(E) - \varepsilon$ and tiling $\R^2$ periodically with period $L$ yields a compact, $L\Z^2$-periodic, unit-equilateral-triangle-avoiding set $E_\varepsilon$ of density $d = |E_\varepsilon \cap [0,L]^2|/L^2 \ge d^*(E) - 2\varepsilon$. Thus it suffices to bound the density $d$ of an $L\Z^2$-periodic measurable triangle-avoiding set $E \subset \R^2$.
+By the standard periodic-tiling reduction of Czifra et al.~\cite[Lemma~4.2]{CDMVZ2026}, for any $\varepsilon > 0$ and any measurable triangle-avoiding set $E \subset \R^2$, discarding a boundary strip of width~$1$ from a large square $u + [0,L]^2$ of density at least $d^*(E) - \varepsilon$, taking a compact subset of what remains, and tiling $\R^2$ periodically with period $L$ yields a closed, $L\Z^2$-periodic, unit-equilateral-triangle-avoiding set $E_\varepsilon \subset \R^2$ (compact on the period torus $\mathbb{T}_L^2 = \R^2 / L\Z^2$) of density $d = |E_\varepsilon \cap [0,L]^2|/L^2 \ge d^*(E) - 2\varepsilon$. Thus it suffices to bound the density $d$ of an $L\Z^2$-periodic measurable triangle-avoiding set $E \subset \R^2$.
 
 Let $P = \{v_0, \dots, v_{N-1}\} \subset \R^2$ be a finite probe, and let $\mathcal{A}(P) \subseteq 2^P$ denote the family of admissible (unit-equilateral-triangle-free) subsets of $P$. Consider a finite integer polynomial
 \begin{equation}\label{eq:poly}
@@ -219,7 +224,7 @@ By~\eqref{eq:H-pos}, every term with $\xi \neq 0$ is nonnegative, while the $\xi
 Since $Q_2 \ge 0$ and $Q_1 > 0$, the quadratic $t \mapsto Q_2 t^2 + Q_1 t$ is strictly increasing on $[0,\infty)$. Combining~\eqref{eq:quad-margin} and~\eqref{eq:quad-ineq} yields $d \le p/q$. Taking $\varepsilon \to 0$ in the periodic reduction proves $d^*(E) \le p/q$.
 \end{proof}
 
-\subsection{Tightened Elementary ODE-Energy Tail Bound for $J_0(x)$}
+\subsection{Tightened Elementary ODE-Energy Tail Bound for \texorpdfstring{$J_0(x)$}{J0(x)}}
 
 To certify $H(k) \ge 0$ for all $k \in [0,\infty)$ using only finite exact arithmetic, we split $[0,\infty)$ into a compact interval $[0,T]$ and an unbounded tail $[T,\infty)$.
 
@@ -248,7 +253,7 @@ Since $v'(1) = \frac{1}{2}J_0(1) - J_1(1)$, we have $|2D\,v'(1)| \le 169{,}442$,
 \[
   4 D^2 E(1) = 5\bigl(D J_0(1)\bigr)^2 + \bigl(2D v'(1)\bigr)^2 \le 6{,}394{,}353{,}535{,}864 < 6{,}522{,}981{,}580{,}800 = 3 D^2,
 \]
-proving $E(1) < 3/4$ (independently checked in the Lean~4 kernel as \texttt{C100.ode\_energy\_at\_one\_lt\_three\_quarters}). Therefore $x J_0(x)^2 < 3/4$ for all $x \ge 1$.
+proving $E(1) < 3/4$ (independently checked in the Lean~4 kernel by theorem \texttt{ode\_energy\_}\allowbreak\texttt{at\_one\_}\allowbreak\texttt{lt\_three\_quarters} in \texttt{C100.QuadraticBridge}). Therefore $x J_0(x)^2 < 3/4$ for all $x \ge 1$.
 \end{proof}
 
 Compared with the standard $E(1) < 1$ bound $|J_0(x)| \le 1/\sqrt{x}$ used in~\cite{RoeTriangle2026}, Lemma~\ref{lem:ode-tail} improves the constant by $13.4\%$, which reduces the required tail cutoff $T$ by $25\%$ and cuts the dyadic power-of-two horizon in half from $T = 512$ to $T = 256$ (Figure~\ref{fig:spectrum}(b)). Specifically, for any $T \ge 1/\min_r r$ satisfying
@@ -259,9 +264,25 @@ Compared with the standard $E(1) < 1$ bound $|J_0(x)| \le 1/\sqrt{x}$ used in~\c
 \end{equation}
 we have $H(k) > 0$ for all $k \ge T$.
 
+\subsection{Compact-Interval Bessel Enclosure and Proof of \texorpdfstring{Theorems~\ref{thm:main-p21} and~\ref{thm:main-p20}}{Main Theorems}}
+
+On $[0,T]$, the integral representation $J_0(x) = \frac{1}{\pi}\int_0^\pi \cos(x\cos\theta)\,d\theta$ yields $|J_0^{(n)}(x)| \le \frac{1}{\pi}\int_0^\pi |\cos\theta|^n\,d\theta \le 1$ for all $n \ge 0$ and $x \in \R$, with the sharper bounds $|J_0'(x)| \le 1$ and $|J_0''(x)| \le 1/2$. For any argument $x = c + s$ with integer center $c \ge 0$ and $|s| \le 1/2$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item At $c = 0$, the direct Maclaurin series $J_0(s) = \sum_{m=0}^{\lfloor d/2 \rfloor} \frac{(-1)^m s^{2m}}{4^m (m!)^2}$ gives the degree-$d$ Taylor coefficients directly.
+  \item At integer centers $c \ge 1$, the alternating power series for $J_0(c)$ and $J_1(c)$ enclose $A_0 = J_0(c)$ and $A_1 = -J_1(c)$ with outward integer rounding, and substituting $J_0(c+s) = \sum_{n=0}^d A_n s^n + R_d(s)$ into Bessel's equation $(c+s)J_0'' + J_0' + (c+s)J_0 = 0$ yields the exact recurrence
+  \[
+    c(n+2)(n+1) A_{n+2} = -(n+1)^2 A_{n+1} - c A_n - A_{n-1} \qquad (n \ge 0,\; A_{-1} := 0).
+  \]
+\end{itemize}
+Because $|J_0^{(d+1)}| \le 1$ everywhere, Taylor's theorem gives the uniform truncation remainder bounds $|R_d(s)| \le 2^{-(d+1)}/(d+1)!$ and $|R_d'(s)| \le 2^{-d}/d!$ for all $|s| \le 1/2$ ($d = 20$ in Verifier~A; $d = 24$ in Verifier~B). Since $|H''(k)| \le M_2 := \frac{1}{2}\sum_r |w_r| r^2$, on any dyadic interval $[a,b]$ of width $h = b - a$, both the endpoint linear-secant lower bound $\min(H(a),H(b)) - M_2 h^2/8$ (Verifier~A) and the midpoint Taylor-1 lower bound $H(\frac{a+b}{2}) - |H'(\frac{a+b}{2})|\frac{h}{2} - M_2 h^2/8$ (Verifier~B) are rigorous lower bounds for $\min_{k\in[a,b]} H(k)$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:main-p21} and~\ref{thm:main-p20}]
+For each configuration $P \in \{P_{20}, P_{21}\}$, the exact integer certificate in \texttt{certificates/cert\_p20.json} and \texttt{certificates/cert\_p21.json} specifies the probe vertices, nonzero integer coefficients $c_S$, singleton sum $K$, pair totals $w_r$, shift $a_0$, and maximum $B$ summarized in Table~\ref{tab:scope}. Pairwise distinctness, exactness of the complete unit-triangle list, exactness of $K$ and $w_r$, the ODE-energy constant $E(1) < 3/4$, the tail inequality~\eqref{eq:tail-cond} for $k \ge T = 256$, and the quadratic margin~\eqref{eq:quad-margin} are verified both in the Lean~4.31.0 kernel and in Verifiers~A and~B. Higher-order congruence cancellation (hypothesis~(a) of Theorem~\ref{thm:bochner}), the exact admissible maximum $B = \max_{M \in \mathcal{A}(P)} p(M)$, and positivity $H(k) \ge 0$ on $[0, 256]$ are verified independently by Verifiers~A and~B using zero floating-point operations. Combining Lemma~\ref{lem:ode-tail} on $[256,\infty)$ with the dyadic enclosure on $[0,256]$ establishes hypothesis~(b) of Theorem~\ref{thm:bochner} on all of $[0,\infty)$, and Theorem~\ref{thm:bochner} yields $d^*(E) \le 553351/1000000$ for $P_{20}$ and $d^*(E) \le 552757/1000000$ for $P_{21}$.
+\end{proof}
+
 \section{Optimization Engine: Adjoint Fast Zeta Transform L-BFGS-B}
 
-On $P_{20}$ and $P_{21}$, the congruence-constrained Fourier optimization problem involves $K_{\mathrm{adm}} \in \{249{,}004,\; 435{,}768\}$ admissible masks and $10{,}338$ to $15{,}690$ free variables (vertex differences, $20$ total distance weights $A_d$, pair differences, and higher congruence differences up to subset size $8$ on $P_{20}$ and size $7$ on $P_{21}$). Standard interior-point LP solvers face cubic Cholesky fill-in when more than $\sim 1{,}400$ equality constraints are active simultaneously.
+On $P_{20}$ and $P_{21}$, the congruence-constrained Fourier problem involves $K_{\mathrm{adm}} \in \{249{,}004,\; 435{,}768\}$ admissible masks and $10{,}338$ to $15{,}690$ free variables (vertex differences, $20$ distance weights $A_d$, pair differences, and higher congruence differences up to subset size~$8$ on $P_{20}$ and size~$7$ on $P_{21}$). Standard interior-point LP solvers face cubic Cholesky fill-in when more than $\sim 1{,}400$ equality constraints are active simultaneously.
 
 To optimize over all $10{,}000$--$16{,}000$ congruence variables simultaneously, we replace the LP with a smooth log-sum-exp relaxation evaluated via a C++20 shared library (\texttt{libfast\_eval.so}) coupled to Fortran \texttt{L-BFGS-B} (\texttt{maxcor=40}):
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
@@ -281,7 +302,7 @@ After convergence, all real coefficients are scaled by $10^8$ and rounded to exa
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.98\textwidth]{figs/fig3_frontier_ladder.pdf}
-\caption{(a)~Historical progression of upper bounds on $C_{100} = m_\Delta(\R^2)$ relative to the $1/2$ lower bound~\cite{EGMRSS1973}. (b)~Zoomed frontier highlighting the rigid $9/16$ non-Fourier barrier on $P_{20}$ (Theorem~\ref{thm:structural}(ii)), R\"ohrig's 18-point Fourier bound $0.554087^*$~\cite{RoeTriangle2026}, and our certified bounds $0.553351$ ($P_{20}$) and $0.552757$ ($P_{21}$).}\label{fig:frontier}
+\caption{(a)~Historical progression of upper bounds on $C_{100} = m_\Delta(\R^2)$ relative to the $1/2$ lower bound~\cite{EGMRSS1973}. (b)~Zoomed frontier highlighting the empirical $9/16$ non-Fourier barrier on $P_{20}$ (Remark~\ref{rem:barrier}), R\"ohrig's 18-point Fourier bound $0.554087^*$~\cite{RoeTriangle2026}, and our certified bounds $0.553351$ ($P_{20}$) and $0.552757$ ($P_{21}$).}\label{fig:frontier}
 \end{figure}
 
 \section{Triple-Independent Verification Architecture and Scope Boundary}
@@ -289,7 +310,7 @@ After convergence, all real coefficients are scaled by $10^8$ and rounded to exa
 To eliminate single-implementation risk, both certificates (\texttt{cert\_p20.json} and \texttt{cert\_p21.json}) are verified across three independent layers, all executed automatically in continuous integration on Ubuntu Linux:
 
 \begin{enumerate}[leftmargin=2em,itemsep=3pt]
-  \item \textbf{Verifier~A (\texttt{verify\_zero\_float.py}):} Pure Python standard-library exact integer arithmetic, self-audited at runtime via Python's \texttt{ast} module to reject any \texttt{float} literal, \texttt{float()} call, or transcendental \texttt{math} function. Checks: (i)~$\Q(\sqrt{33})$ distances and unit triangles via~\eqref{eq:q33-norm}; (ii)~zero-sum of all $6{,}639$ ($P_{20}$) / $10{,}277$ ($P_{21}$) higher congruence classes via zero-float Heron collinearity and canonical ordered-frame signatures; (iii)~exact integer SOS-DP maximum $B$ over all $249{,}004$ ($P_{20}$) / $435{,}768$ ($P_{21}$) admissible masks; (iv)~$E(1) < 3/4$ and tail condition~\eqref{eq:tail-cond} at $T = 256$; (v)~128-bit integer interval arithmetic with alternating $J_0(c), J_1(c)$ series at integer centers $c \in \{0,\dots,763\}$, degree-20 Bessel ODE Taylor recurrence $c(n+2)(n+1)A_{n+2} = -(n+1)^2 A_{n+1} - c A_n - A_{n-1}$, and adaptive dyadic bisection with $|J_0''| \le 1/2$ (certifying $[0,256]$ in $931$ intervals for $P_{20}$ and $954$ intervals for $P_{21}$); and (vi)~exact integer margin~\eqref{eq:quad-margin}.
+  \item \textbf{Verifier~A (\texttt{verify\_zero\_float.py}):} Pure Python standard-library exact integer arithmetic, self-audited at runtime via Python's \texttt{ast} module to reject any \texttt{float} literal, \texttt{float()} call, or transcendental \texttt{math} function. Checks: (i)~$\Q(\sqrt{33})$ distances and unit triangles via~\eqref{eq:q33-norm}; (ii)~zero-sum of all $6{,}639$ ($P_{20}$) / $10{,}277$ ($P_{21}$) higher congruence classes via zero-float Heron collinearity and canonical ordered-frame signatures; (iii)~exact integer SOS-DP maximum $B$ over all $249{,}004$ ($P_{20}$) / $435{,}768$ ($P_{21}$) admissible masks; (iv)~$E(1) < 3/4$ and tail condition~\eqref{eq:tail-cond} at $T = 256$; (v)~128-bit integer interval arithmetic with direct Maclaurin series at $c = 0$, alternating $J_0(c), J_1(c)$ series and degree-20 Bessel recurrence at integer centers $c \in \{1,\dots,763\}$ (with truncation bound $2^{-21}/21!$), and adaptive dyadic secant bisection with $|J_0''| \le 1/2$ ($931$ intervals for $P_{20}$; $954$ for $P_{21}$); and (vi)~exact integer margin~\eqref{eq:quad-margin}.
   \item \textbf{Verifier~B (\texttt{verify\_independent.py}):} Completely disjoint algorithms for every single step, also AST-audited zero-float stdlib Python. Checks: (i)~independent complex-norm expansion in $\Q(\sqrt{3},\sqrt{11})$; (ii)~explicit distance-preserving bijections ($10{,}129$ bijections on $P_{20}$; $15{,}460$ bijections on $P_{21}$) witnessing every congruence-class membership (no canonical signatures); (iii)~independent active-term recursive DFS over triangle-free subsets (no SOS-DP); and (iv)~160-bit midpoint Taylor-1 certification ($H(\text{mid}) - |H'(\text{mid})|\frac{h}{2} - \frac{M_2 h^2}{8} \ge 0$) with degree-24 Bessel recurrence ($930$ intervals for $P_{20}$; $955$ intervals for $P_{21}$).
   \item \textbf{Zero-Dependency Lean~4.31.0 Kernel Proof (\texttt{lean/C100/}):} Built purely on Lean~4 \texttt{Init} (no Mathlib, \texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 native\_decide}, audited via \texttt{\#print axioms} in \texttt{AuditAxioms.lean}).
 \end{enumerate}
@@ -298,23 +319,24 @@ To eliminate single-implementation risk, both certificates (\texttt{cert\_p20.js
 
 \begin{table}[ht]
 \centering
-\caption{Summary of certificate parameters and verification coverage across Lean~4.31.0 and Dual Zero-Float Python verifiers.}\label{tab:scope}
-\small
-\begin{tabular}{@{}lrr@{}}
+\caption{Summary of certificate parameters and explicit verification scope across paper proofs, Lean~4.31.0, and Dual Zero-Float Python.}\label{tab:scope}
+\footnotesize
+\begin{tabular}{@{}p{0.37\textwidth}rr@{}}
 \toprule
 Quantity / Verification Layer & Companion $P_{20}$ (Thm.~\ref{thm:main-p20}) & Headline $P_{21}$ (Thm.~\ref{thm:main-p21}) \\
 \midrule
-Vertices $N$ / Unit triangles / Admissible masks & $20$ / $18$ / $249{,}004$ & $21$ / $20$ / $435{,}768$ \\
-Nonzero integer terms / Size-$\ge 3$ zero-sum classes & $16{,}978$ / $6{,}639$ & $25{,}968$ / $10{,}277$ \\
+Vertices $N$ / Triangles / Admissible masks & $20$ / $18$ / $249{,}004$ & $21$ / $20$ / $435{,}768$ \\
+Nonzero terms / Size-$\ge 3$ zero-sum classes & $16{,}978$ / $6{,}639$ & $25{,}968$ / $10{,}277$ \\
 Explicit congruence bijections (Verifier~B) & $10{,}129$ & $15{,}460$ \\
 Singleton sum $K$ / Admissible max $B$ & $100{,}000{,}000$ / $51{,}468{,}066$ & $100{,}000{,}002$ / $51{,}291{,}819$ \\
-Spectral shift $a_0$ / Pair sum $\sum w_r$ / $Q_2 = H(0)$ & $7{,}110{,}450$ / $-6{,}889{,}871$ / $220{,}579$ & $7{,}329{,}095$ / $-7{,}108{,}670$ / $220{,}425$ \\
+Spectral shift $a_0$ / $\sum w_r$ / $Q_2 = H(0)$ & $7{,}110{,}450$ / $-6{,}889{,}871$ / $220{,}579$ & $7{,}329{,}095$ / $-7{,}108{,}670$ / $220{,}425$ \\
 Tail cutoff $T$ / Intervals (Ver.~A / Ver.~B) & $256$ / $931$ / $930$ & $256$ / $954$ / $955$ \\
 Certified rational bound $p/q$ & $\mathbf{553351/1000000}$ & $\mathbf{552757/1000000}$ \\
 Quadratic margin $Q_2 p^2 + (K-a_0)pq - B q^2$ & $82{,}727{,}827{,}379 \ge 0$ & $22{,}261{,}457{,}725{,}825 \ge 0$ \\
 \midrule
-\multicolumn{3}{@{}p{0.96\textwidth}@{}}{\textbf{Lean~4.31.0 Kernel (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 native\_decide}):} $\Q(\sqrt{33})$ algebra \& complex-norm equivalence; all 18 unit vectors; pairwise distinctness \& exhaustive triangle enumeration over all $\binom{20}{3}=1140$ and $\binom{21}{3}=1330$ triples; exact singleton sums $K$ and distance-bucketed pair totals $w_r$; exact $E(1)<3/4$ and tail inequality~\eqref{eq:tail-cond} for $k \ge 256$; universal quadratic Bochner bridge theorem yielding $r\cdot 10^6 \le 553351 s$ and $r\cdot 10^6 \le 552757 s$.}\\
-\multicolumn{3}{@{}p{0.96\textwidth}@{}}{\textbf{Dual Zero-Float Python (Verifiers~A \& B):} Exhaustive higher-order congruence cancellation (both canonical frames and explicit bijections), exact integer maximum $B$ (both SOS-DP and independent active-term DFS), and exact rational interval positivity of $H(k)$ on $[0, 256]$ (both 128-bit secant and 160-bit midpoint Taylor-1).}\\
+\multicolumn{3}{@{}p{0.96\textwidth}@{}}{\textbf{Paper Analytic Proofs (Section~3):} Periodic-tiling reduction, Plancherel + $O(2)$ Haar averaging yielding $Q_2 d^2 + Q_1 d \le B$ (Theorem~\ref{thm:bochner}), ODE-energy monotonicity $E'(x) \le 0$ (Lemma~\ref{lem:ode-tail}), and Taylor remainder bounds $|J_0^{(n)}| \le 1$.}\\
+\multicolumn{3}{@{}p{0.96\textwidth}@{}}{\textbf{Lean~4.31.0 Kernel (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 native\_decide}):} $\Q(\sqrt{33})$ algebra \& complex-norm equivalence; all 18 unit vectors; pairwise distinctness \& exhaustive triangle enumeration over all $\binom{20}{3}=1140$ and $\binom{21}{3}=1330$ triples; exact singleton sums $K$ and distance-bucketed pair totals $w_r$; exact $E(1)<3/4$ and tail inequality~\eqref{eq:tail-cond} for $k \ge 256$; universal rational bridge theorem proving that any rational density $r/s \ge 0$ ($r \ge 0, s > 0$) satisfying $Q_2 r^2 + (K-a_0)rs \le B s^2$ obeys $r/s \le 553351/10^6$ ($P_{20}$) and $r/s \le 552757/10^6$ ($P_{21}$).}\\
+\multicolumn{3}{@{}p{0.96\textwidth}@{}}{\textbf{Dual Zero-Float Python (Verifiers~A \& B):} Exhaustive higher-order congruence cancellation (canonical frames and explicit bijections), exact integer maximum $B$ (SOS-DP and independent active-term DFS), and exact rational interval positivity of $H(k)$ on $[0, 256]$ (128-bit secant and 160-bit midpoint Taylor-1).}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -374,7 +396,7 @@ Oberwolfach Report 21/2026, pp.~1341--1344, Theorem~4.
 
 \section{Exact Coordinates, Unit Triangles, Pair Weights, and Reproduction}\label{app:data}
 
-\subsection{Exact Coordinates of $P_{21}$ and $P_{20}$ in $\Z[\omega,\eta]$}
+\subsection{Exact Coordinates of \texorpdfstring{$P_{21}$}{P21} and \texorpdfstring{$P_{20}$}{P20} in \texorpdfstring{$\Z[\omega,\eta]$}{Z[omega,eta]}}
 
 The 21 vertices $v_0, \dots, v_{20}$ of $P_{21}$ (where $P_{14} = \{v_0,\dots,v_{13}\}$, $P_{18} = \{v_0,\dots,v_{17}\}$, and $P_{20} = P_{18} \cup \{v_{20}, v_{19}\}$) are:
 \begin{center}
@@ -428,7 +450,8 @@ $504$ & $72$ & $-2{,}794{,}909$ & $-3{,}344{,}490$ & $864$ & $48$ & $-6{,}241{,}
 
 \subsection{Independent Reproduction Commands}
 
-From the public MIT repository \url{https://github.com/lluiseriksson/unit-equilateral-density-c100-lean-c60}:
+From the public MIT repository (\url{https://github.com/lluiseriksson/unit-equilateral-density-c100-lean-c60}):
+\begin{small}
 \begin{verbatim}
 python3 verify_zero_float.py certificates/cert_p20.json
 python3 verify_independent.py certificates/cert_p20.json
@@ -436,6 +459,7 @@ python3 verify_zero_float.py certificates/cert_p21.json
 python3 verify_independent.py certificates/cert_p21.json
 cd lean && lake build && lake env lean C100/AuditAxioms.lean
 \end{verbatim}
+\end{small}
 All five commands exit with status~$0$, require zero external Python packages or Lean dependencies beyond Lean~4.31.0 \texttt{Init}, and confirm zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
 
 \end{document}

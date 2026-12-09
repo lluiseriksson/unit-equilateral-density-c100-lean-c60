@@ -93,12 +93,11 @@ def make_fig1(cert21, out_prefix):
     idx14 = list(range(14))
     idx_roe = list(range(14, 18))
     idx_new = list(range(18, N))
-    ax.scatter(xy[idx14, 0], xy[idx14, 1], s=75, c="#1f4e79", edgecolors="white", linewidths=0.9, marker="o", zorder=4, label=r"$P_{14}$ core ([CDMVZ2026], 6 triangles)")
-    ax.scatter(xy[idx_roe, 0], xy[idx_roe, 1], s=80, c="#1f8a4c", edgecolors="white", linewidths=0.9, marker="s", zorder=5, label=r"$+4$ vertices ([RoeTriangle2026], $+7$ triangles)")
+    ax.scatter(xy[idx14, 0], xy[idx14, 1], s=75, c="#1f4e79", edgecolors="white", linewidths=0.9, marker="o", zorder=4, label=r"$P_{14}$ core (Czifra et al.\ 2026, 6 triangles)")
+    ax.scatter(xy[idx_roe, 0], xy[idx_roe, 1], s=80, c="#1f8a4c", edgecolors="white", linewidths=0.9, marker="s", zorder=5, label=r"$+4$ vertices (R\"ohrig 2026, $+7$ triangles)")
     ax.scatter(xy[idx_new, 0], xy[idx_new, 1], s=105, c="#c62828", edgecolors="white", linewidths=0.9, marker="D", zorder=6, label=rf"$+{N-18}$ new vertices (this work, $+{len(tris)-13}$ triangles)")
 
-    # Clean non-overlapping labels 1..N
-    offsets = {}
+    # Clean non-overlapping 0-based labels 0..N-1 (matching Appendix A.1 and Lean 4!)
     for i in range(N):
         dx, dy = 0.055, 0.055
         if i in (0, 5, 11, 14):
@@ -107,7 +106,7 @@ def make_fig1(cert21, out_prefix):
             dx, dy = -0.11, 0.06
         elif i in (6, 10, 19):
             dx, dy = 0.06, -0.09
-        ax.annotate(str(i + 1), (xy[i, 0], xy[i, 1]), xytext=(xy[i, 0] + dx, xy[i, 1] + dy),
+        ax.annotate(str(i), (xy[i, 0], xy[i, 1]), xytext=(xy[i, 0] + dx, xy[i, 1] + dy),
                     fontsize=7.8, fontweight="bold" if i >= 18 else "normal",
                     color="#9b111e" if i >= 18 else "#222222", zorder=7)
 
@@ -195,7 +194,7 @@ def make_fig3(bound20, bound21, out_prefix):
     # Panel A: Full historical progression
     x = np.arange(len(vals))
     bars = ax1.bar(x, vals, color=colors, width=0.62, edgecolor="#333333", linewidth=0.6, zorder=3)
-    ax1.axhline(0.5, color="#111111", ls="--", lw=1.0, zorder=4, label=r"Lower bound $1/2$ ([EGMRSS1973])")
+    ax1.axhline(0.5, color="#111111", ls="--", lw=1.0, zorder=4, label="Lower bound 1/2 (Erdős et al. 1973)")
     ax1.set_ylim(0.48, 0.70)
     ax1.set_xticks(x)
     ax1.set_xticklabels(["Avg.", "CSOSV\n2022", "CDMVZ\n8-pt", "CDMVZ\n14-pt", "Röhrig\n18-pt*", "Ours\n$P_{20}$", "Ours\n$P_{21}$"], fontsize=7.6)
@@ -206,13 +205,15 @@ def make_fig3(bound20, bound21, out_prefix):
     ax1.grid(True, axis="y", linestyle=":", alpha=0.4, zorder=0)
     ax1.legend(loc="upper right", fontsize=7.6)
 
-    # Panel B: Zoomed frontier [0.5515, 0.5640]
-    z_labels = ["CDMVZ 14-pt\n(pure 9/16)", "P20 pure\n(barrier)", "Röhrig 18-pt\n(Fourier*)", "Ours P20\n(Lean+ZF)", "Ours P21\n(Lean+ZF)"]
+    # Panel B: Zoomed frontier [0.5515, 0.5665] with clean non-colliding x-ticks
+    z_labels = ["CDMVZ 14-pt\n(pure 9/16)", "P20 pure\n(empirical)", "Röhrig 18-pt\n(Fourier*)", "Ours P20\n(Lean+ZF)", "Ours P21\n(Lean+ZF)"]
     z_vals = [0.5625, 0.5625, 0.554087, bound20, bound21]
     z_cols = ["#4c72b0", "#9db4d4", "#2ca02c", "#d95f02", "#c62828"]
     y = np.arange(len(z_vals))
     hbars = ax2.barh(y, z_vals, color=z_cols, height=0.56, edgecolor="#333333", linewidth=0.6, zorder=3)
-    ax2.set_xlim(0.5515, 0.5658)
+    ax2.set_xlim(0.5515, 0.5668)
+    ax2.set_xticks([0.552, 0.556, 0.560, 0.564])
+    ax2.set_xticklabels(["0.552", "0.556", "0.560", "0.564"], fontsize=7.8)
     ax2.set_yticks(y)
     ax2.set_yticklabels(z_labels, fontsize=7.6)
     ax2.invert_yaxis()

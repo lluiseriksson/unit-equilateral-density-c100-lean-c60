@@ -1,0 +1,40 @@
+name: C100 Dual Zero-Float + Lean 4 Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  zero-float-python:
+    name: Dual Independent Zero-Float Python Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify P20 Certificate (Verifier A -- Exact SOS-DP + 128b Dyadic)
+        run: python3 verify_zero_float.py certificates/cert_p20.json
+      - name: Verify P20 Certificate (Verifier B -- Independent DFS + Bijections + 160b Midpoint)
+        run: python3 verify_independent.py certificates/cert_p20.json
+      - name: Verify P21 Certificate (Verifier A -- Exact SOS-DP + 128b Dyadic)
+        run: python3 verify_zero_float.py certificates/cert_p21.json
+      - name: Verify P21 Certificate (Verifier B -- Independent DFS + Bijections + 160b Midpoint)
+        run: python3 verify_independent.py certificates/cert_p21.json
+
+  lean4-kernel:
+    name: Zero-Dependency Init-Only Lean 4.31.0 Kernel Proof & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.31.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.31.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4 C100 library and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean C100/AuditAxioms.lean | tee audit.txt
+          ! grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" audit.txt
